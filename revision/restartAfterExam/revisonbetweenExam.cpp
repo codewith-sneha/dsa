@@ -5,6 +5,9 @@ vector<vector <int>> arr{{1,2,3,4},{5,6,7,8,},{4,3,2,1}};
 int m = arr.size();
 int n =arr[0].size();
 
+vector <int> a2={2, 1, 5, 4, 3, 0, 0};
+
+
 void printArr(vector<int> &arr){
     for(int i=0;i<arr.size();i++){
         cout<<arr[i]<<" ";
@@ -63,7 +66,46 @@ void pascalTriangle(int rowNum){
     }
 }
 
+void permutation(){
+    int pivot ,flag=1, i , j;
+    vector<int> ans;
+    for( i =a2.size()-2;i>=0;i--){
+        if(a2[i]<a2[i+1]){
+            pivot = i;
+            flag=0;
+            break;
+        }
+    }
+    if(flag == 1){
+        j=a2.size()-1;
+        i=0;
+    while(i<j){
+        swap(a2[i],a2[j]);
+        i++;
+        j--;
+    }
+        printArr(a2);
+        return;
+    }
+    for(j=a2.size()-1;j>i;j--){
+        if(a2[j]>a2[i]){
+            swap(a2[i],a2[j]);
+            i++;
+            break;
+        }
+    }
+    j=a2.size()-1;
+    while(i<j){
+        swap(a2[i],a2[j]);
+        i++;
+        j--;
+    }
+        printArr(a2);
+
+}
+
 int main(){
     printSpiral();
     pascalTriangle(4);
+    permutation();
 }
