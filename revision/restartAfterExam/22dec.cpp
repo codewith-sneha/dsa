@@ -244,6 +244,25 @@ void isIsomorphic(string s, string t){
     cout<<"Isomorphic"<<endl;
 }
 
+void anagram(string s, string t){
+    if(s.length()!=t.length()){
+        cout<<"Not Anagram"<<endl;
+        return;
+    }
+    unordered_map<char,int> mp;
+    for(int i=0;i<s.length();i++){
+        mp[s[i]]++;
+        mp[t[i]]--;
+    }
+    for(auto it:mp){
+        if(it.second!=0){
+            cout<<"Not Anagram"<<endl;
+            return;
+        }
+    }
+    cout<<"Anagram"<<endl;
+}
+
 int main(){
     vector<int> arr={1,5,3,4,6};
     int k=9;
@@ -259,6 +278,9 @@ int main(){
     strToInt("42abc");
     strToInt("  -2147483648");
     isIsomorphic("egg","add");
+    isIsomorphic("foo","bar");
+    anagram("listen","silent");
+    anagram("evil","vile");
     return 0;
 
 }
