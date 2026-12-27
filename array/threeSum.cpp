@@ -1,3 +1,4 @@
+// https://leetcode.com/problems/3sum/submissions/2225795443/
 #include<iostream>
 #include<vector>
 #include<set>
@@ -25,13 +26,14 @@ void bruteForceApproach(vector<int> arr){
     }
 }
 
+//TC O(n^2 LOG n) , SC O(n)
 void betterApproach(vector<int> arr){
    set<vector<int>> ans;
     for(int i =0;i<arr.size();i++){
  set<int> st;
         for(int j =i+1;j<arr.size();j++){
             int sum = -(arr[i]+arr[j]);
-            if(st.find(sum)!=st.end()){
+            if(st.find(sum)!=st.end()){  //log n
                 vector<int> temp={arr[i],arr[j],sum};
                 sort(temp.begin(),temp.end());
                 ans.insert(temp);
@@ -45,6 +47,7 @@ void betterApproach(vector<int> arr){
     }
 }
 
+// TC - O(n^2) , SC O(1)
 void optimalApproach(vector<int> arr){
     if(arr.size() < 3) return;
     sort(arr.begin(),arr.end());
