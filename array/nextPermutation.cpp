@@ -1,3 +1,4 @@
+// https://leetcode.com/problems/next-permutation/submissions/2225107075/
 #include<iostream>
 using namespace std;
 
