@@ -44,14 +44,11 @@ void better(){
     int n = arr.size();
      int maxProd = 1;
      int minProd = 1;
-     int oldMaxProd = 1;
-     int oldMinProd = 1;
      int ans = INT_MIN;
  for(int i =0;i<n;i++){
-        maxProd = max({arr[i],arr[i]*oldMaxProd,arr[i]*oldMinProd});
-        minProd = min({arr[i],arr[i]*oldMaxProd,arr[i]*oldMinProd});
-        oldMaxProd = maxProd;
-        oldMinProd = minProd;
+    int oldMaxProd = maxProd;
+        maxProd = max({arr[i],arr[i]*oldMaxProd,arr[i]*minProd});
+        minProd = min({arr[i],arr[i]*oldMaxProd,arr[i]*minProd});
         ans = max(ans,maxProd);
 }
  cout<<ans<<'\n';
