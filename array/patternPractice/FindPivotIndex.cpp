@@ -3,6 +3,24 @@
 #include<vector>
 using namespace std;
 
+// Time Complexity : O(n) , Space Complexity : O(1)
+int optimalApproach(vector<int> &arr){
+    int rsum =0;
+    for(int i=0;i<arr.size();i++){
+        rsum+=arr[i];
+    }
+    int lsum=0;
+    for(int i =0;i<arr.size();i++){
+        rsum-=arr[i];
+        if(lsum==rsum){
+            return i;
+        }
+        lsum+=arr[i];
+    }
+    return -1;
+}
+
+// Time Complexity : O(n) , Space Complexity : O(n)
 int firstApproach(vector<int>arr){
     unordered_map<int,int>leftSum;
     unordered_map<int,int> rightSum;
@@ -29,5 +47,6 @@ int firstApproach(vector<int>arr){
 int main(){
     vector<int> arr = {1, 7, 3, 6, 5, 6};
     cout << firstApproach(arr) << endl;
+    cout << optimalApproach(arr) << endl;
     return 0;
 }

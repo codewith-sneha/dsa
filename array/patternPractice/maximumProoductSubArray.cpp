@@ -1,4 +1,5 @@
 #include<iostream>
+#include<algorithm>
 using namespace std;
 
 void bruteApproach(){
@@ -41,23 +42,20 @@ void bettertt(){
 void better(){
     vector<int> arr = {-1 , 2 ,3};
     int n = arr.size();
-     int maxProd = INT_MIN;
-     int minProd = INT_MAX;
-     int mul=1;
-     for(int i =0;i<n;i++){
-        if(mul==0){
-            mul=arr[i];
-        }else{
-            mul*=arr[i];
-        }
-        maxProd=max(maxProd,mul);
-        minProd=min(minProd,mul);
-        maxProd= max(maxProd , arr[i]);
-        minProd= min(minProd , arr[i]);
-
-    }
-cout<<maxProd<<'\n';
-     }
+     int maxProd = 1;
+     int minProd = 1;
+     int oldMaxProd = 1;
+     int oldMinProd = 1;
+     int ans = INT_MIN;
+ for(int i =0;i<n;i++){
+        maxProd = max({arr[i],arr[i]*oldMaxProd,arr[i]*oldMinProd});
+        minProd = min({arr[i],arr[i]*oldMaxProd,arr[i]*oldMinProd});
+        oldMaxProd = maxProd;
+        oldMinProd = minProd;
+        ans = max(ans,maxProd);
+}
+ cout<<ans<<'\n';
+}
 
 
 int main(){
